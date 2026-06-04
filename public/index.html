@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>第一性原理战略导师</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="context-panel" aria-label="智能体设定">
+        <div class="brand-block">
+          <div class="sigil" aria-hidden="true">FP</div>
+          <div>
+            <p class="eyebrow">AI Decision Mentor</p>
+            <h1>第一性原理战略导师</h1>
+          </div>
+        </div>
+
+        <div class="image-plate" aria-hidden="true"></div>
+
+        <div class="status-grid">
+          <div>
+            <span>方法</span>
+            <strong>约束优先</strong>
+          </div>
+          <div>
+            <span>节奏</span>
+            <strong>快速迭代</strong>
+          </div>
+          <div>
+            <span>边界</span>
+            <strong>不冒充本人</strong>
+          </div>
+          <div>
+            <span>输出</span>
+            <strong>下一步行动</strong>
+          </div>
+        </div>
+
+        <div class="prompt-chips" aria-label="示例问题">
+          <button data-prompt="我想 12 个月内做出一个有收入的 AI 产品，请帮我拆解。">AI 产品</button>
+          <button data-prompt="我想从打工转向创业，但不知道第一步怎么走。">创业转型</button>
+          <button data-prompt="我有一个项目拖了很久，请帮我找出真正的约束。">项目卡住</button>
+        </div>
+      </section>
+
+      <section class="chat-panel" aria-label="对话">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Live Strategy Console</p>
+            <h2>把目标压到可执行</h2>
+          </div>
+          <div class="mode-badge" id="modeBadge">Demo</div>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <article class="message assistant">
+            <div class="avatar">FP</div>
+            <div class="bubble">
+              <p>告诉我你的目标。我会先拆约束，再识别关键假设，最后给你一个马上能做的最小实验。</p>
+            </div>
+          </article>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="输入你的目标、项目或一个艰难决定..." required></textarea>
+          <button type="submit" aria-label="发送">
+            <span>发送</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
