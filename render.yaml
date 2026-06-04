@@ -5,7 +5,9 @@ services:
     buildCommand: npm install
     startCommand: node server.mjs
     envVars:
-      - key: OPENAI_MODEL
-        value: gpt-5.4-mini
-      - key: OPENAI_API_KEY
+      - key: LLM_BASE_URL
+        value: https://api.siliconflow.cn/v1
+      - key: LLM_MODEL
+        value: Qwen/Qwen2.5-7B-Instruct
+      - key: LLM_API_KEY
         sync: false

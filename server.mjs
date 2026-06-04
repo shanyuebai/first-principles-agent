@@ -91,28 +91,35 @@ function demoReply(message) {
 }
 
 async function callOpenAI(messages) {
-  if (!env.OPENAI_API_KEY) {
+  const apiKey = env.LLM_API_KEY || env.SILICONFLOW_API_KEY || env.OPENAI_API_KEY;
+  const baseUrl = (env.LLM_BASE_URL || env.OPENAI_BASE_URL || "https://api.siliconflow.cn/v1").replace(/\/$/, "");
+  const model = env.LLM_MODEL || env.OPENAI_MODEL || "Qwen/Qwen2.5-7B-Instruct";
+
+  if (!apiKey) {
     return {
       text: demoReply(messages.at(-1)?.content || ""),
       mode: "demo"
     };
   }
 
-  const input = messages.map((message) => ({
-    role: message.role === "assistant" ? "assistant" : "user",
-    content: message.content
-  }));
+  const chatMessages = [
+    { role: "system", content: SYSTEM_PROMPT },
+    ...messages.map((message) => ({
+      role: message.role === "assistant" ? "assistant" : "user",
+      content: message.content
+    }))
+  ];
 
-  const response = await fetch("https://api.openai.com/v1/responses", {
+  const response = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
-      "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
+      "Authorization": `Bearer ${apiKey}`,
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: env.OPENAI_MODEL || "gpt-5.4-mini",
-      instructions: SYSTEM_PROMPT,
-      input
+      model,
+      messages: chatMessages,
+      temperature: 0.7
     })
   });
 
@@ -124,7 +131,7 @@ async function callOpenAI(messages) {
   }
 
   return {
-    text: data.output_text || "模型没有返回文本，请检查 API 响应。",
+    text: data.choices?.[0]?.message?.content || data.output_text || "模型没有返回文本，请检查 API 响应。",
     mode: "live"
   };
 }
